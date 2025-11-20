@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reciclaje de Vidrio</title>
+
+<style>
+body {background:#e8f5e9; font-family:Arial; color:#1b5e20; margin:40px;}
+h1 {text-align:center; animation: fadein 2s;}
+h2 {color:#2e7d32;}
+.box {background:#ffffff; padding:20px; border-left:6px solid #66bb6a;
+     margin-bottom:20px; border-radius:6px; transition:transform .3s;}
+.box:hover {transform:scale(1.02);}
+button {background:#43a047; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;}
+button:hover {background:#2e7d32;}
+
+.chatbutton {position:fixed; bottom:20px; right:20px; background:#4caf50; padding:12px 18px; color:white;
+border-radius:40px; cursor:pointer;}
+
+#chatbot-box {position:fixed; bottom:20px; right:20px; width:280px;
+background:#fff; border:2px solid #4caf50; border-radius:10px; display:none; padding:10px;}
+
+#chatbot-header {background:#4caf50; color:white; padding:8px; text-align:center; border-radius:8px 8px 0 0;}
+
+@keyframes fadein {from{opacity:0;} to{opacity:1;}}
+</style>
+</head>
+
+<body>
+
+<h1>Reciclaje de Vidrio</h1>
+
+<div class="box">
+<h2>🌍 Datos Globales</h2>
+<p>El reciclaje mundial del vidrio es del <b>21%</b>.</p>
+</div>
+
+<div class="box">
+<h2>🏡 Datos Locales</h2>
+<p>En la encuesta local, el reciclaje alcanza el <b>66.7%</b>.</p>
+</div>
+
+<div class="box">
+<h2>📊 Proyección ODS 12</h2>
+<p>El reciclaje podría aumentar al <b>80%</b> mediante políticas de retorno.</p>
+</div>
+
+<button type="button" class="collapsible" onclick="toggleContent()">▶️ Ver comparación completa</button>
+<div class="content" id="contentBox" style="display:none; padding:15px;">
+  <p>• Mundo: 21% reciclaje<br>
+     • Local: 66.7% reciclaje<br>
+     • Propuesta: 80% reciclaje</p>
+</div>
+
+<div class="box">
+<h2>🤖 Simulación IA</h2>
+<button onclick="alert('Con 80% de reciclaje, se reducen 59 botellas no recicladas por cada 100 fabricadas.')">Ejecutar Simulación</button>
+</div>
+
+<div class="box">
+<h2>🗣 Narrador automático</h2>
+<p>Escuchá un resumen del informe:</p>
+<button onclick="speakText()">Reproducir narración</button>
+</div>
+
+<div id="chatbot-box">
+  <div id="chatbot-header">EcoBot</div>
+  <p><b>EcoBot:</b> ¡Hola! Preguntame algo del reciclaje o del ODS 12.</p>
+  <input type="text" id="chatInput" placeholder="Escribí aquí..." style="width:95%; padding:5px;">
+  <button onclick="ecoReply()">Enviar</button>
+  <p id="ecoAnswer"></p>
+</div>
+
+<div class="chatbutton" onclick="document.getElementById('chatbot-box').style.display='block'">💬</div>
+
+<script>
+function toggleContent() {
+  var content = document.getElementById("contentBox");
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+function ecoReply() {
+  let q = document.getElementById("chatInput").value.toLowerCase();
+  let a = "";
+
+  if (q.includes("energia")) a = "Reciclar vidrio ahorra hasta un 30% de energía.";
+  else if (q.includes("arena")) a = "La arena está en riesgo por la fabricación de vidrio y cemento.";
+  else if (q.includes("ods")) a = "Tu proyecto se relaciona con el ODS 12.";
+  else if (q.includes("reciclaje")) a = "Reciclar 1 botella ahorra energía para 4 horas de una bombita.";
+  else a = "¡Seguí preguntando sobre vidrio, energía, arena o el ODS 12!";
+
+  document.getElementById("ecoAnswer").innerHTML = "<b>EcoBot:</b> " + a;
+}
+
+function speakText() {
+  let text =
+    'Este informe muestra que el mundo recicla solo el veintiuno por ciento del vidrio. ' +
+    'Localmente, la cifra es mucho más alta, llegando al sesenta y seis por ciento. ' +
+    'Si aplicamos políticas de retorno, el reciclaje podría llegar al ochenta por ciento, ' +
+    'ayudando a cumplir el Objetivo de Desarrollo Sostenible número doce.';
+  
+  let utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "es-ES";
+  speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>
